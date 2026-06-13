@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RFID Närvarolista</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        button { padding: 10px; margin-bottom: 20px; }
+        pre { background: #f4f4f4; padding: 15px; }
+    </style>
+</head>
+<body>
+
+<h1>📋 Närvarologg</h1>
+<button onclick="loadLogs()">Uppdatera</button>
+
+<pre id="logs">Laddar...</pre>
+
+<script>
+async function loadLogs() {
+    const response = await fetch("/logs");
+    const text = await response.text();
+    document.getElementById("logs").textContent = text;
+}
+
+loadLogs();
+</script>
+
+</body>
+</html>
