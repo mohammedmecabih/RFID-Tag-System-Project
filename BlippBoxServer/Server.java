@@ -17,8 +17,8 @@ public class Server {
 
         HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);
         server.createContext("/", new IndexHandler());
-       server.createContext("/rfid", new RfidHandler());
-       server.createContext("/logs", new LogsHandler());
+        server.createContext("/rfid", new RfidHandler());
+        server.createContext("/logs", new LogsHandler());
         server.setExecutor(null);
         server.start();
 
@@ -30,7 +30,7 @@ public class Server {
 
         @Override
         public void handle(HttpExchange exchange) throws IOException {
-
+           System.out.println("IndexHandler körs");
             if (!exchange.getRequestMethod().equalsIgnoreCase("POST")) {
                 exchange.sendResponseHeaders(405, -1);
                 return;
@@ -83,9 +83,12 @@ public class Server {
     }
 
     static class IndexHandler implements HttpHandler {
+  @Override
+public void handle(HttpExchange exchange) throws IOException {
 
-    @Override
-    public void handle(HttpExchange exchange) throws IOException {
+    System.out.println("IndexHandler start");
+
+    try {
 
         File file = new File("index.html");
 
@@ -102,11 +105,23 @@ public class Server {
                 StandardCharsets.UTF_8
         );
 
-        exchange.getResponseHeaders().add("Content-Type", "text/html");
-        exchange.sendResponseHeaders(200, content.length());
-        exchange.getResponseBody().write(content.getBytes());
+        System.out.println("HTML läst");
+
+       exchange.getResponseHeaders().add("Content-Type","text/html; charset=UTF-8");
+
+        byte[] data = content.getBytes(StandardCharsets.UTF_8);
+
+        exchange.sendResponseHeaders(200, data.length);
+        exchange.getResponseBody().write(data);
+
+        System.out.println("Svar skickat");
+
         exchange.close();
+
+    } catch (Exception e) {
+        e.printStackTrace();
     }
+}
 }
 }
 
